@@ -1,6 +1,5 @@
 {
 	"name": "LS_SQL_DB",
-	"type": "Microsoft.DataFactory/factories/linkedservices",
 	"properties": {
 		"annotations": [],
 		"type": "AzureSqlDatabase",
@@ -11,7 +10,15 @@
 			"trustServerCertificate": false,
 			"authenticationType": "SQL",
 			"userName": "datasan",
-			"encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNyZXRDb250ZW50VHlwZSI6ICJQbGFpbnRleHQiLA0KICAiQ3JlZGVudGlhbElkIjogIkRBVEFGQUNUT1JZQDdFMENGMUExLTJBOTktNDFEQy1BNjE4LTc1Qzk2REIyOUIyQ18zMzQzMjg2MC0wMDVlLTRlNWUtYWIxYy04NWU5NDhjMzNlNTMiDQp9"
+			"password": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "LS_Neon_keys",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "datasanpassword"
+			}
 		}
-	}
+	},
+	"type": "Microsoft.DataFactory/factories/linkedservices"
 }
